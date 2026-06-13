@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="fw-bold">
+        My Posted Jobs
+    </h2>
+
+    <a href="/jobs/create/"
+       class="btn btn-dark">
+
+        + Post New Job
+
+    </a>
+
+</div>
+
+<div class="row">
+
+{% for job in jobs %}
+
+<div class="col-lg-6 mb-4">
+
+    <div class="card shadow border-0 h-100">
+
+        <div class="card-body">
+
+            <h4 class="fw-bold">
+
+                {{ job.title }}
+
+            </h4>
+
+            <p class="text-muted">
+
+                📍 {{ job.location }}
+
+            </p>
+
+            <h6 class="text-success mb-3">
+
+                ₹ {{ job.salary }}
+
+            </h6>
+
+            <p>
+
+                <strong>Skills:</strong>
+
+                {{ job.skills_required }}
+
+            </p>
+
+            <p>
+
+                <small class="text-muted">
+
+                    Posted:
+                    {{ job.created_at|date:"d M Y" }}
+
+                </small>
+
+            </p>
+
+            <div class="mt-3">
+
+                <a href="/jobs/{{ job.id }}/"
+                   class="btn btn-primary btn-sm">
+
+                    View
+
+                </a>
+
+                <a href="/jobs/edit/{{ job.id }}/"
+                   class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a href="/jobs/applicants/{{ job.id }}/"
+                   class="btn btn-info btn-sm">
+
+                    Applicants
+
+                </a>
+
+                <a href="/jobs/delete/{{ job.id }}/"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this job?')">
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center mt-5">
+
+    <h3>
+        No Jobs Posted Yet 😔
+    </h3>
+
+    <p>
+        Start posting jobs to find candidates.
+    </p>
+
+    <a href="/jobs/create/"
+       class="btn btn-dark">
+
+        Post First Job
+
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

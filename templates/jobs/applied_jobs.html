@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+    Applied Jobs
+</h2>
+
+<div class="row">
+
+{% for application in applications %}
+
+<div class="col-md-6 mb-4">
+
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <h4>
+
+                {{ application.job.title }}
+
+            </h4>
+
+            <p class="text-muted">
+
+                📍 {{ application.job.location }}
+
+            </p>
+
+            <h6 class="text-success">
+
+                ₹ {{ application.job.salary }}
+
+            </h6>
+
+            <p>
+
+                Status:
+
+                {% if application.status == 'pending' %}
+
+                    <span class="badge bg-warning">
+                        Pending
+                    </span>
+
+                {% elif application.status == 'shortlisted' %}
+
+                    <span class="badge bg-success">
+                        Shortlisted
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+                        Rejected
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+            <a href="/jobs/{{ application.job.id }}/"
+               class="btn btn-primary">
+
+                View Job
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center">
+
+    <h4>
+        You haven't applied to any jobs yet.
+    </h4>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

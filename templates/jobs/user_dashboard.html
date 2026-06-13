@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+    User Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-primary">
+
+                    {{ total_applied }}
+
+                </h1>
+
+                <h5>
+
+                    Applied Jobs
+
+                </h5>
+
+                <a href="/jobs/applied-jobs/"
+                   class="btn btn-primary mt-2">
+
+                    View Applied Jobs
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-success">
+
+                    {{ total_saved }}
+
+                </h1>
+
+                <h5>
+
+                    Saved Jobs
+
+                </h5>
+
+                <a href="/jobs/saved-jobs/"
+                   class="btn btn-success mt-2">
+
+                    View Saved Jobs
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+
+            Quick Actions
+
+        </h4>
+
+        <a href="/jobs/"
+           class="btn btn-primary me-2">
+
+            Browse Jobs
+
+        </a>
+
+        <a href="/jobs/applied-jobs/"
+           class="btn btn-success me-2">
+
+            My Applications
+
+        </a>
+
+        <a href="/jobs/saved-jobs/"
+           class="btn btn-warning">
+
+            Saved Jobs
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

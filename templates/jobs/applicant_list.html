@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Applicants for
+
+    {{ job.title }}
+
+</h2>
+
+{% for application in applications %}
+
+<div class="card shadow mb-3">
+
+    <div class="card-body">
+
+        <h5>
+
+            {{ application.applicant.username }}
+
+        </h5>
+
+        <p>
+
+            {{ application.cover_letter }}
+
+        </p>
+
+        <p>
+
+            Resume:
+
+            <a href="{{ application.resume.url }}"
+               target="_blank">
+
+                View Resume
+
+            </a>
+
+        </p>
+
+        <p>
+
+            Status:
+
+            <strong>
+
+                {{ application.status }}
+
+            </strong>
+
+        </p>
+
+        <a href="/jobs/status/{{ application.id }}/shortlisted/"
+           class="btn btn-success btn-sm">
+
+            Shortlist
+
+        </a>
+
+        <a href="/jobs/status/{{ application.id }}/rejected/"
+           class="btn btn-danger btn-sm">
+
+            Reject
+
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<h4>No Applicants Yet</h4>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+    Saved Jobs
+</h2>
+
+<div class="row">
+
+    {% for saved in saved_jobs %}
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body">
+
+                <h4 class="fw-bold">
+
+                    {{ saved.job.title }}
+
+                </h4>
+
+                <p class="text-muted">
+
+                    📍 {{ saved.job.location }}
+
+                </p>
+
+                <h6 class="text-success">
+
+                    ₹ {{ saved.job.salary }}
+
+                </h6>
+
+                <p>
+
+                    <strong>Skills:</strong>
+                    {{ saved.job.skills_required }}
+
+                </p>
+
+                <a href="/jobs/{{ saved.job.id }}/"
+                   class="btn btn-primary">
+
+                    View Details
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="text-center">
+
+        <h4>
+            No Saved Jobs Yet 😔
+        </h4>
+
+        <a href="/jobs/"
+           class="btn btn-primary mt-3">
+
+            Browse Jobs
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

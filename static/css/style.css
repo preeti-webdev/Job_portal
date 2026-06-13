@@ -1,0 +1,26 @@
+body {
+
+    background-color: #f4f7fc;
+}
+
+.card {
+
+    border: none;
+
+    border-radius: 15px;
+}
+
+.btn {
+
+    border-radius: 10px;
+}
+
+.navbar {
+
+    padding: 15px;
+}
+
+footer {
+
+    margin-top: 100px;
+}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow p-4">
+
+            <h2 class="fw-bold">
+
+                {{ job.title }}
+
+            </h2>
+
+            <hr>
+
+            <p class="text-muted">
+
+                📍 {{ job.location }}
+
+            </p>
+
+            <h5 class="text-success">
+
+                ₹ {{ job.salary }}
+
+            </h5>
+
+            <div class="mt-4">
+
+                <h4>
+                    Job Description
+                </h4>
+
+                <p>
+
+                    {{ job.description }}
+
+                </p>
+
+            </div>
+
+            <div class="mt-4">
+
+                <h4>
+                    Required Skills
+                </h4>
+
+                <span class="badge bg-primary">
+
+                    {{ job.skills_required }}
+
+                </span>
+
+            </div>
+
+            <div class="mt-4">
+
+                <small class="text-muted">
+
+                    Posted on:
+                    {{ job.created_at }}
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow p-4">
+
+            <h4>
+
+                Quick Actions
+
+            </h4>
+
+            <hr>
+
+            {% if user.is_authenticated %}
+
+                {% if user.user_type == 'jobseeker' %}
+
+                <a href="/jobs/apply/{{ job.id }}/"
+                   class="btn btn-success w-100 mb-3">
+
+                    Apply Now
+
+                </a>
+
+                <a href="/jobs/save/{{ job.id }}/"
+                   class="btn btn-warning w-100">
+
+                    Save Job
+
+                </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <a href="/accounts/login/"
+                   class="btn btn-primary w-100">
+
+                    Login to Apply
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

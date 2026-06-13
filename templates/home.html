@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row align-items-center py-5">
+
+    <div class="col-md-6">
+
+        <h1 class="display-4 fw-bold">
+            Find Your Dream Job 🚀
+        </h1>
+
+        <p class="lead mt-3">
+            Discover thousands of job opportunities with all the information you need.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="/jobs/"
+               class="btn btn-primary btn-lg me-2">
+
+                Browse Jobs
+
+            </a>
+
+            {% if user.is_authenticated and user.user_type == 'employer' %}
+
+            <a href="/jobs/create/"
+               class="btn btn-dark btn-lg">
+
+                Post Job
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 text-center">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+             class="img-fluid"
+             style="max-height:350px;">
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-4">
+    Why Choose Us?
+</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>💼</h3>
+
+            <h5>Thousands of Jobs</h5>
+
+            <p>
+                Find jobs from top companies.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>⚡</h3>
+
+            <h5>Quick Apply</h5>
+
+            <p>
+                Apply with your uploaded resume.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow p-4 text-center">
+
+            <h3>🏢</h3>
+
+            <h5>Trusted Employers</h5>
+
+            <p>
+                Connect with verified employers.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
